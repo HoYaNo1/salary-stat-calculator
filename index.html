@@ -41,6 +41,7 @@
                         brand: {
                             50: '#eff6ff',
                             100: '#dbeafe',
+                            200: '#bfdbfe',
                             500: '#2563eb',
                             600: '#1d4ed8',
                             700: '#1e40af',
@@ -99,41 +100,58 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- 상단 헤더 & 네비게이션 -->
+    <!-- 공통 상단 내비게이션 바 -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm shadow-sm">
-                            ST
-                        </span>
-                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-                            직장인 스탯 계산기
-                        </h1>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        나이대별 연봉·순자산 백분위 &amp; 은퇴 출근일 분석 대시보드
-                    </p>
-                </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="./" class="flex items-center gap-2.5 shrink-0 hover:opacity-90 transition">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-600 text-white font-extrabold text-sm shadow-sm">
+                    R
+                </span>
+                <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">ralf0718</span>
+            </a>
 
-                <!-- 메인 탭 전환 버튼 -->
-                <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto w-full sm:w-auto" aria-label="메인 메뉴">
-                    <button id="tab-btn-1" onclick="switchMainTab(1)"
-                        class="flex-1 sm:flex-none px-4 py-2 text-sm font-semibold rounded-lg transition-all bg-white text-brand-600 shadow-sm">
-                        연봉·순자산 백분위
-                    </button>
-                    <button id="tab-btn-2" onclick="switchMainTab(2)"
-                        class="flex-1 sm:flex-none px-4 py-2 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
-                        은퇴 출근일 &amp; 기회비용
-                    </button>
-                </nav>
-            </div>
+            <nav class="flex items-center gap-1 sm:gap-1.5" aria-label="사이트 메인 메뉴">
+                <a href="./" aria-current="page"
+                    class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-brand-700 bg-brand-50 border border-brand-200/80 rounded-lg transition">
+                    연봉·은퇴 스탯
+                </a>
+                <a href="./compound.html"
+                    class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition">
+                    배당·복리 시뮬레이터
+                </a>
+            </nav>
         </div>
     </header>
 
     <!-- 메인 콘텐츠 영역 -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-7">
+
+        <!-- 페이지 타이틀 & 내부 탭 전환 바 -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-100">
+                    연령대별 백분위 · 4대보험 실수령액 · 은퇴 출근일
+                </span>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-1.5">
+                    직장인 스탯 계산기
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    나이대별 연봉·순자산 백분위 &amp; 은퇴 출근일 분석 대시보드
+                </p>
+            </div>
+
+            <!-- 내부 기능 탭 전환 버튼 -->
+            <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto w-full sm:w-auto" role="tablist" aria-label="계산기 기능 전환">
+                <button id="tab-btn-1" onclick="switchMainTab(1)"
+                    class="flex-1 sm:flex-none px-4 py-2 text-sm font-semibold rounded-lg transition-all bg-white text-brand-600 shadow-sm">
+                    연봉·순자산 백분위
+                </button>
+                <button id="tab-btn-2" onclick="switchMainTab(2)"
+                    class="flex-1 sm:flex-none px-4 py-2 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+                    은퇴 출근일 &amp; 기회비용
+                </button>
+            </div>
+        </div>
 
         <!-- ========================================================= -->
         <!-- [AdSense 광고 슬롯 - 계산기 상단] 승인 후 주석 해제하여 사용 -->
