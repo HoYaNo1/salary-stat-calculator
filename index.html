@@ -4,7 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>직장인 스탯 계산기 — 나이대별 연봉·순자산 백분위 & 은퇴 출근일</title>
-    <meta name="description" content="내 연봉과 순자산은 같은 나이대에서 상위 몇 %일까? 4대보험 월 실수령액 계산부터 은퇴까지 남은 실제 출근일, 습관 지출 복리 기회비용까지 한 번에 확인하세요.">
+    <meta name="description" content="내 연봉과 순자산은 같은 나이대에서 상위 몇 %일까? 20대·30대·40대·50대 연봉·순자산 백분위, 4대보험 월 실수령액 계산, 은퇴까지 남은 실제 출근일과 습관 지출 복리 기회비용을 무료로 계산하고 결과 이미지로 저장해 보세요.">
+    <link rel="canonical" href="https://ralf0718.com/" />
+
+    <!-- Open Graph / 소셜 공유 메타 태그 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ralf0718.com/" />
+    <meta property="og:title" content="직장인 스탯 계산기 — 나이대별 연봉·순자산 백분위 & 은퇴 출근일" />
+    <meta property="og:description" content="내 연봉·순자산은 같은 나이대 상위 몇 %? 월 실수령액부터 은퇴까지 남은 실제 출근일·복리 기회비용까지 한 번에 확인하세요." />
+    <meta property="og:site_name" content="직장인 스탯 계산기" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="직장인 스탯 계산기 — 나이대별 연봉·순자산 백분위 & 은퇴 출근일" />
+    <meta name="twitter:description" content="내 연봉과 순자산은 같은 나이대에서 상위 몇 %일까? 월 실수령액과 은퇴까지 남은 실제 출근일까지 한 번에 확인하세요." />
+
+    <!-- [Google AdSense 스크립트 - 승인 후 주석 해제 및 ca-pub ID 입력]
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+        crossorigin="anonymous"></script>
+    -->
 
     <!-- Pretendard 웹폰트 (한글 가독성 및 숫자 정렬 최적화) -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -34,6 +53,8 @@
 
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- html2canvas CDN (결과 요약 카드 PNG 이미지 저장용) -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
     <style>
         /* 숫자 변동 시 레이아웃 흔들림 방지 */
@@ -115,6 +136,23 @@
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
 
         <!-- ========================================================= -->
+        <!-- [AdSense 광고 슬롯 - 계산기 상단] 승인 후 주석 해제하여 사용 -->
+        <!--
+        <div class="w-full min-h-[90px] flex items-center justify-center bg-slate-100/70 rounded-xl border border-dashed border-slate-200 overflow-hidden" aria-label="상단 광고 영역">
+            <ins class="adsbygoogle"
+                 style="display:block; width:100%;"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="1111111111"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+        -->
+        <!-- ========================================================= -->
+
+        <!-- ========================================================= -->
         <!-- 탭 1: 나이대별 연봉·순자산 상위 % & 월 실수령액 분석기 -->
         <!-- ========================================================= -->
         <section id="tab-panel-1" class="space-y-6">
@@ -192,14 +230,21 @@
                         </div>
                     </div>
 
-                    <!-- 결과 요약 복사 버튼 -->
-                    <div class="pt-2">
+                    <!-- 공유 & 결과 이미지 저장 버튼 -->
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <button type="button" onclick="copyStatSummary()"
-                            class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="w-full py-3 px-3.5 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
                             </svg>
-                            결과 요약 복사하기 (카톡·블라인드용)
+                            <span>결과 요약 복사</span>
+                        </button>
+                        <button type="button" onclick="saveResultCardImage(this)"
+                            class="w-full py-3 px-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>결과 이미지 저장</span>
                         </button>
                     </div>
                 </div>
@@ -411,6 +456,24 @@
                             <span>고수익 15%</span>
                         </div>
                     </div>
+
+                    <!-- 공유 & 결과 이미지 저장 버튼 (탭 2에서도 바로 저장 가능) -->
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="copyStatSummary()"
+                            class="w-full py-3 px-3.5 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                            </svg>
+                            <span>결과 요약 복사</span>
+                        </button>
+                        <button type="button" onclick="saveResultCardImage(this)"
+                            class="w-full py-3 px-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>결과 이미지 저장</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- 우측 결과 대시보드 (7칸) -->
@@ -481,6 +544,23 @@
         </section>
 
         <!-- ========================================================= -->
+        <!-- [AdSense 광고 슬롯 - 결과 하단] 승인 후 주석 해제하여 사용 -->
+        <!--
+        <div class="w-full min-h-[100px] flex items-center justify-center bg-slate-100/70 rounded-xl border border-dashed border-slate-200 overflow-hidden" aria-label="하단 광고 영역">
+            <ins class="adsbygoogle"
+                 style="display:block; width:100%;"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="2222222222"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+        -->
+        <!-- ========================================================= -->
+
+        <!-- ========================================================= -->
         <!-- 하단 SEO & 가이드 섹션 (아코디언 FAQ) -->
         <!-- ========================================================= -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
@@ -549,11 +629,81 @@
 
     <!-- 푸터 -->
     <footer class="bg-white border-t border-slate-200 mt-12">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-            <p>© 2026 직장인 스탯 계산기. All rights reserved.</p>
-            <p>본 서비스의 모든 계산 결과는 참고용 추정치이며 법적·세무적 효력을 갖지 않습니다.</p>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+                <p>© 2026 직장인 스탯 계산기 (ralf0718.com). All rights reserved.</p>
+                <a href="./privacy.html" class="text-slate-500 hover:text-brand-600 font-medium underline underline-offset-2 transition">개인정보처리방침</a>
+            </div>
+            <p class="text-center sm:text-right">본 서비스의 모든 계산 결과는 참고용 추정치이며 법적·세무적 효력을 갖지 않습니다.</p>
         </div>
     </footer>
+
+    <!-- PNG 결과 카드 캡처 전용 요약 카드 (화면 밖 고정 렌더링) -->
+    <div id="result-card-export" aria-hidden="true"
+        style="position: fixed; left: -9999px; top: 0; width: 640px; background-color: #ffffff; padding: 32px; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a;">
+        <div style="border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; background-color: #ffffff;">
+            <!-- 카드 헤더 -->
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 18px; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 34px; height: 34px; border-radius: 10px; background-color: #1d4ed8; color: #ffffff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;">ST</div>
+                    <div>
+                        <div style="font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.2;">내 직장인 스탯 요약 리포트</div>
+                        <div style="font-size: 12px; color: #64748b; margin-top: 3px;">연령대별 백분위 &middot; 월 실수령액 &middot; 은퇴 출근일</div>
+                    </div>
+                </div>
+                <span id="exp-age-badge" style="padding: 6px 12px; border-radius: 9999px; background-color: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700;">30대 기준</span>
+            </div>
+
+            <!-- 핵심 지표 2x2 그리드 -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <!-- 1) 연봉 백분위 -->
+                <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #64748b;"><span id="exp-sal-age">30대</span> 연봉 위치</div>
+                    <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 5px;">
+                        <span style="font-size: 13px; font-weight: 600; color: #475569;">상위</span>
+                        <span id="exp-salary-pct" style="font-size: 30px; font-weight: 800; color: #1d4ed8; font-variant-numeric: tabular-nums;">28.4%</span>
+                    </div>
+                    <div id="exp-salary-sub" style="font-size: 12px; color: #64748b; margin-top: 6px;">세전 5,500만원</div>
+                </div>
+
+                <!-- 2) 순자산 백분위 -->
+                <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #64748b;"><span id="exp-nw-age">30대</span> 순자산 위치</div>
+                    <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 5px;">
+                        <span style="font-size: 13px; font-weight: 600; color: #475569;">상위</span>
+                        <span id="exp-networth-pct" style="font-size: 30px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums;">45.2%</span>
+                    </div>
+                    <div id="exp-networth-sub" style="font-size: 12px; color: #64748b; margin-top: 6px;">순자산 1억 5,000만원</div>
+                </div>
+
+                <!-- 3) 예상 월 실수령액 -->
+                <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 18px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #1e40af;">예상 월 실수령액</div>
+                    <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 3px;">
+                        <span id="exp-monthly-net" style="font-size: 26px; font-weight: 800; color: #1d4ed8; font-variant-numeric: tabular-nums;">3,864,200</span>
+                        <span style="font-size: 13px; font-weight: 700; color: #1e40af;">원</span>
+                    </div>
+                    <div id="exp-deduction-sub" style="font-size: 12px; color: #3b82f6; margin-top: 6px;">실효 공제율 15.7% &middot; 부양가족 1명</div>
+                </div>
+
+                <!-- 4) 은퇴까지 남은 실제 출근일 -->
+                <div style="background-color: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; color: #ffffff;">
+                    <div style="font-size: 12px; font-weight: 600; color: #94a3b8;">은퇴까지 남은 실제 출근일</div>
+                    <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 4px;">
+                        <span id="exp-workdays" style="font-size: 28px; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums;">5,750</span>
+                        <span style="font-size: 14px; font-weight: 600; color: #cbd5e1;">일</span>
+                    </div>
+                    <div id="exp-retire-sub" style="font-size: 12px; color: #94a3b8; margin-top: 6px;">25년 남음 &middot; 남은 월급 300회</div>
+                </div>
+            </div>
+
+            <!-- 하단 워터마크 푸터 -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
+                <span style="font-size: 11px; color: #94a3b8;">공개 통계 기반 참고용 추정치</span>
+                <span style="font-size: 12px; font-weight: 700; color: #64748b; letter-spacing: 0.02em;">ralf0718.com</span>
+            </div>
+        </div>
+    </div>
 
     <!-- 토스트 알림 (alert 대체) -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 flex items-center gap-2">
@@ -607,7 +757,11 @@
             distChartMode: 'salary', // 'salary' | 'networth'
             lastSalaryPct: 0,
             lastNetworthPct: 0,
-            lastMonthlyNet: 0
+            lastMonthlyNet: 0,
+            lastDeductionRate: 0,
+            lastYearsLeft: 25,
+            lastWorkDays: 5750,
+            lastPaydays: 300
         };
 
         let distChartInstance = null;
@@ -728,6 +882,7 @@
             state.lastSalaryPct = salaryPct;
             state.lastNetworthPct = networthPct;
             state.lastMonthlyNet = pay.netPay;
+            state.lastDeductionRate = pay.deductionRate;
 
             // 연령대 라벨 업데이트
             document.querySelectorAll('.selected-age-label').forEach(el => {
@@ -829,7 +984,7 @@
         // =========================================================================
         // 4. 탭 2 업데이트 및 복리 차트 렌더링
         // =========================================================================
-        function updateTab2() {
+        function updateTab2(renderChart = true) {
             const curAge = parseInt(document.getElementById('cur-age').value) || 0;
             const retAge = parseInt(document.getElementById('ret-age').value) || 0;
             const workDaysWeek = parseInt(document.getElementById('work-days-week').value) || 5;
@@ -847,6 +1002,10 @@
             const totalWorkDays = yearsLeft * workDaysPerYear;
             const totalPaydays = yearsLeft * 12;
             const totalWorkHours = totalWorkDays * 8;
+
+            state.lastYearsLeft = yearsLeft;
+            state.lastWorkDays = totalWorkDays;
+            state.lastPaydays = totalPaydays;
 
             // 월 습관 지출액 (주당 지출 * 52주 / 12개월)
             const monthlyHabit = (habitCost * habitFreq * 52) / 12;
@@ -889,7 +1048,9 @@
             document.getElementById('opp-profit-ratio').textContent = `원금 대비 ${growthRatio.toFixed(1)}배 성장`;
             document.getElementById('opp-cashflow').textContent = `+${monthlyCashflow4Pct.toFixed(1)}만원`;
 
-            renderCompoundChart(yearLabels, principalSeries, compoundSeries);
+            if (renderChart) {
+                renderCompoundChart(yearLabels, principalSeries, compoundSeries);
+            }
         }
 
         function renderCompoundChart(labels, principalData, compoundData) {
@@ -1059,7 +1220,8 @@
                 `• 세전 연봉: ${formatManwon(state.salary)} (상위 ${state.lastSalaryPct.toFixed(1)}%)`,
                 `• 순자산: ${formatManwon(state.networth)} (상위 ${state.lastNetworthPct.toFixed(1)}%)`,
                 `• 예상 월 실수령액: 약 ${formatNumber(state.lastMonthlyNet)}원`,
-                `※ 공개 통계 기반 참고용 추정치`
+                `• 은퇴까지 남은 출근일: 약 ${formatNumber(state.lastWorkDays)}일 (${state.lastYearsLeft}년 남음)`,
+                `※ 공개 통계 기반 참고용 추정치 | https://ralf0718.com`
             ].join('\n');
 
             try {
@@ -1074,6 +1236,80 @@
                 showToast('결과 요약이 복사되었습니다! 카톡·블라인드에 붙여넣어 보세요.');
             } catch (e) {
                 showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+            }
+        }
+
+        // PNG 저장 전용 요약 카드에 최신 계산값 동기화
+        function syncExportCard() {
+            const data = STATS_DATA[state.ageGroup];
+            const salDiff = state.salary - data.salary[2];
+            const nwDiff = state.networth - data.networth[2];
+
+            document.getElementById('exp-age-badge').textContent = `${data.label} 기준`;
+            document.getElementById('exp-sal-age').textContent = data.label;
+            document.getElementById('exp-nw-age').textContent = data.label;
+
+            document.getElementById('exp-salary-pct').textContent = `${state.lastSalaryPct.toFixed(1)}%`;
+            document.getElementById('exp-salary-sub').textContent =
+                `세전 ${formatManwon(state.salary)} (중위 대비 ${salDiff >= 0 ? '+' : ''}${formatNumber(salDiff)}만)`;
+
+            document.getElementById('exp-networth-pct').textContent = `${state.lastNetworthPct.toFixed(1)}%`;
+            document.getElementById('exp-networth-sub').textContent =
+                `순자산 ${formatManwon(state.networth)} (중위 대비 ${nwDiff >= 0 ? '+' : ''}${formatManwon(nwDiff)})`;
+
+            document.getElementById('exp-monthly-net').textContent = formatNumber(state.lastMonthlyNet);
+            document.getElementById('exp-deduction-sub').textContent =
+                `실효 공제율 ${state.lastDeductionRate.toFixed(1)}% · 부양가족 ${state.dependents}명`;
+
+            document.getElementById('exp-workdays').textContent = formatNumber(state.lastWorkDays);
+            document.getElementById('exp-retire-sub').textContent =
+                `${state.lastYearsLeft}년 남음 · 남은 월급 ${formatNumber(state.lastPaydays)}회`;
+        }
+
+        // html2canvas 기반 결과 요약 카드 PNG 다운로드
+        async function saveResultCardImage(btnEl) {
+            if (typeof html2canvas === 'undefined') {
+                showToast('이미지 저장 모듈을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+                return;
+            }
+
+            const labelEl = btnEl ? btnEl.querySelector('span') : null;
+            const originalLabel = labelEl ? labelEl.textContent : '';
+            if (btnEl) btnEl.disabled = true;
+            if (labelEl) labelEl.textContent = '이미지 생성 중...';
+
+            try {
+                // 최신 계산값 반영
+                updateTab2(false);
+                syncExportCard();
+
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                const cardEl = document.getElementById('result-card-export');
+                const canvas = await html2canvas(cardEl, {
+                    scale: 2,
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    logging: false
+                });
+
+                const ageLabel = STATS_DATA[state.ageGroup].label.replace(/\s+/g, '');
+                const link = document.createElement('a');
+                link.download = `직장인스탯_${ageLabel}_요약카드.png`;
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast('결과 요약 카드 PNG 이미지가 저장되었습니다!');
+            } catch (e) {
+                console.error('Result image export failed:', e);
+                showToast('이미지 저장에 실패했습니다. 다시 시도해 주세요.');
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+                if (labelEl) labelEl.textContent = originalLabel;
             }
         }
 
@@ -1124,11 +1360,12 @@
             // 탭 2 입력 연동
             ['cur-age', 'ret-age', 'work-days-week', 'annual-leave', 'annual-holidays', 'habit-cost', 'habit-freq', 'return-rate-slider']
                 .forEach(id => {
-                    document.getElementById(id).addEventListener('input', updateTab2);
+                    document.getElementById(id).addEventListener('input', () => updateTab2(true));
                 });
 
-            // 초기 렌더링
+            // 초기 렌더링 (탭 2 수치도 미리 계산해 결과 이미지 저장 시 바로 반영)
             updateTab1();
+            updateTab2(false);
         });
     </script>
 </body>
